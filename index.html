@@ -381,10 +381,37 @@ function renderPrecosTable(items, tbodyId){
     const showModel = !item.isInstall;
     tr.innerHTML=`
       <td class="item-label">${item.label}</td>
-      <td>${showModel ? `<input type="text" class="model-input" id="p_${item.id}_model" placeholder="—" style="width:150px">` : '<span style="color:var(--text-muted);font-size:.8rem">—</span>'}</td>
-      <td><input type="number" class="price-input" id="p_${item.id}_price" placeholder="0,00" min="0" step="0.01"></td>`;
+      <td>${showModel ? `<input type="text" class="model-input" id="p_${item.id}_model" placeholder="—" style="width:150px" oninput="salvarPrecos()">` : '<span style="color:var(--text-muted);font-size:.8rem">—</span>'}</td>
+      <td><input type="number" class="price-input" id="p_${item.id}_price" placeholder="0,00" min="0" step="0.01" oninput="salvarPrecos()"></td>`;
     tbody.appendChild(tr);
   });
+}
+
+function salvarPrecos(){
+  const dados = {};
+  [...ALARME_ITEMS,...CFTV_ITEMS,...SERVICO_ITEMS].forEach(item=>{
+    const pModel = document.getElementById('p_'+item.id+'_model');
+    const pPrice = document.getElementById('p_'+item.id+'_price');
+    dados[item.id] = {
+      model: pModel ? pModel.value : '',
+      price: pPrice ? pPrice.value : ''
+    };
+  });
+  try { localStorage.setItem('klr_precos', JSON.stringify(dados)); } catch(e){}
+}
+
+function carregarPrecos(){
+  try {
+    const dados = JSON.parse(localStorage.getItem('klr_precos')||'{}');
+    [...ALARME_ITEMS,...CFTV_ITEMS,...SERVICO_ITEMS].forEach(item=>{
+      const d = dados[item.id];
+      if(!d) return;
+      const pModel = document.getElementById('p_'+item.id+'_model');
+      const pPrice = document.getElementById('p_'+item.id+'_price');
+      if(pModel && d.model) pModel.value = d.model;
+      if(pPrice && d.price) pPrice.value = d.price;
+    });
+  } catch(e){}
 }
 
 function aplicarPrecos(){
@@ -408,6 +435,7 @@ function limparPrecos(){
     if(pModel) pModel.value='';
     if(pPrice) pPrice.value='';
   });
+  try { localStorage.removeItem('klr_precos'); } catch(e){}
 }
 
 // ─── RENDER ───
@@ -738,6 +766,7 @@ function init(){
   renderPrecosTable(ALARME_ITEMS,'precosAlarmeRows');
   renderPrecosTable(CFTV_ITEMS,'precosCftvRows');
   renderPrecosTable(SERVICO_ITEMS,'precosServicoRows');
+  carregarPrecos();
   renderTable(ALARME_ITEMS,'alarmeRows','al');
   renderTable(CFTV_ITEMS,'cftvRows','cv');
   renderTable(SERVICO_ITEMS,'servicoRows','sv');
