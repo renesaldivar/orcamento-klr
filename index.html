@@ -310,11 +310,13 @@ select option{background:var(--card);}
       <div class="card-title"><span class="icon">📝</span>Observações</div>
       <div class="obs-field"><textarea id="observacoesResumo" placeholder="Observações gerais, condições especiais, garantias..."></textarea></div>
     </div>
-    <div class="btn-row">
-      <button class="btn btn-secondary" onclick="goTo(4)">← Voltar</button>
-      <button class="btn btn-secondary" onclick="aplicarPrecos();goTo(5)">✓ Aplicar Preços</button>
-      <button class="btn btn-new" onclick="novoOrcamento()">🗋 Novo Orçamento</button>
-      <button class="btn btn-print" onclick="imprimirOrcamento()">🖨️ Imprimir Orçamento</button>
+    <div style="margin-top:1.5rem;display:flex;flex-direction:column;gap:.75rem;">
+      <button class="btn btn-primary" style="width:100%;font-size:1rem;padding:.85rem;" onclick="aplicarPrecos()">✓ Aplicar Preços aos Itens Marcados</button>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="flex:1;min-width:120px;" onclick="goTo(4)">← Voltar</button>
+        <button class="btn btn-new" style="flex:1;min-width:140px;" onclick="novoOrcamento()">🗋 Novo Orçamento</button>
+        <button class="btn btn-print" style="flex:2;min-width:180px;" onclick="imprimirOrcamento()">🖨️ Imprimir Orçamento</button>
+      </div>
     </div>
   </div>
 </div>
