@@ -184,7 +184,7 @@ select option{background:var(--card);}
     </div>
     <div class="btn-row">
       <button class="btn btn-secondary" onclick="limparPrecos()">🗑 Limpar Preços</button>
-      <button class="btn btn-primary" onclick="aplicarPrecos()">✓ Aplicar e ir para Dados →</button>
+      <button class="btn btn-primary" onclick="goTo(1)">Ir para Dados →</button>
     </div>
   </div>
 
@@ -312,6 +312,7 @@ select option{background:var(--card);}
     </div>
     <div class="btn-row">
       <button class="btn btn-secondary" onclick="goTo(4)">← Voltar</button>
+      <button class="btn btn-secondary" onclick="aplicarPrecos();goTo(5)">✓ Aplicar Preços</button>
       <button class="btn btn-new" onclick="novoOrcamento()">🗋 Novo Orçamento</button>
       <button class="btn btn-print" onclick="imprimirOrcamento()">🖨️ Imprimir Orçamento</button>
     </div>
@@ -420,11 +421,13 @@ function aplicarPrecos(){
     const pPrice = document.getElementById('p_'+item.id+'_price');
     const oModel = document.getElementById(item.id+'_model');
     const oPrice = document.getElementById(item.id+'_price');
+    const oQty   = document.getElementById(item.id+'_qty');
+    const qty = item.isInstall ? 1 : parseFloat(oQty?.value||0)||0;
+    if(qty <= 0) return;
     if(pModel && oModel && pModel.value) oModel.value = pModel.value;
     if(pPrice && oPrice && pPrice.value) oPrice.value = pPrice.value;
   });
   calcTotals();
-  goTo(1);
 }
 
 function limparPrecos(){
@@ -750,15 +753,13 @@ function novoOrcamento(){
     ['_model','_price','_qty'].forEach(s=>{
       const el=document.getElementById(item.id+s);
       if(el){
-        if(s==='_qty'&&item.isInstall) el.value=1;
+        if(s==='_qty') el.value = item.isInstall ? 1 : 0;
         else el.value='';
       }
     });
   });
   calcTotals();
   goTo(0);
-  // Reaplicar preços padrão após reset
-  setTimeout(aplicarPrecos, 50);
 }
 
 // ─── INIT ───
